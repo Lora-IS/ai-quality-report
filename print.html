@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير مبادرة الذكاء الاصطناعي في الجودة</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="print.css"></head>
+<body class="print">
+<section class="p-cover">
+  <img class="logo" src="assets/logo.png" alt="جامعة نجران">
+  <div class="kicker">عمادة التطوير والجودة · المبادرة رقم 16</div>
+  <h1><b>AI</b> <span>×</span> QUALITY</h1>
+  <div class="ar">الجودة الجامعية برؤية ذكية</div>
+  <div class="en">A New Perspective on University Quality</div>
+  <figure class="frame p-hero"><div class="bar"><i></i><i></i><i></i><span>copilot.cloud.microsoft</span></div><img src="assets/cp-table.jpg" alt=""></figure>
+  <p class="desc">تقرير توثيقي لوكيل «مساعد الجودة – جامعة نجران» في Microsoft Copilot: من الفكرة إلى وكيل يراجع الوثائق الأساسية على محددات جودتها المعتمدة.</p>
+  <table class="p-meta"><tr><th>الجهة</th><td>عمادة التطوير والجودة · جامعة نجران</td></tr><tr><th>الإشراف</th><td>د. ميمونة قاسم القثردي</td></tr><tr><th>التاريخ</th><td>ديسمبر 2026م</td></tr><tr><th>الإصدار</th><td>الأول</td></tr></table>
+</section>
+<section class="p-toc"><h2>المحتويات</h2><ol id="toc"></ol>
+<div class="p-sum"><h3>الخلاصة التنفيذية</h3>
+<p>بنت عمادة التطوير والجودة، ضمن المبادرة رقم 16، وكيل «مساعد الجودة – جامعة نجران» داخل Microsoft Copilot. يعمل بحساب الجامعة مع حماية بيانات المؤسسة، ويراجع الوثيقة على محددات جودتها المعتمدة، ثم يعطي تقريرًا أوليًا: حالة كل محدد وموضع الملاحظة والمطلوب للاستكمال.</p>
+<p>في جلسة حقيقية على توصيف مقرر تدريبي ببيانات افتراضية، طبّق الوكيل 9 محددات، ورصد 6 أخطاء مقصودة مع موضع كل منها، منها أخطاء حسابية في الساعات ونسب التقييم، وميّز 3 محددات تحتاج أدلة خارجية لتحقق المراجع. توصي العمادة بتعميم الوكيل، واعتماد قائمة التحقق قبل الاعتماد، وقياس أثره على زمن المراجعة.</p></div></section>
+<main id="report"></main>
+<section class="appx ch"><header class="ch-head"><div class="ch-tag"><b>—</b><span>Appendix</span></div><h2>الملاحق والمراجع</h2></header>
+<h3 class="sub">أ. مفتاح الحالات</h3>
+<table class="cmp"><tbody><tr><th>مستوفى</th><td>المحدد متحقق وفق المعلومات المتاحة في الوثيقة.</td></tr><tr><th>غير مستوفى</th><td>نقص أو ملاحظة تستدعي التعديل.</td></tr><tr><th>يحتاج تحققًا يدويًا</th><td>يتطلب دليلًا من خارج الوثيقة، مثل محضر مجلس أو رابط نشر.</td></tr><tr><th>جزئي</th><td>المحدد مستوفى في بعض عناصره ويحتاج إلى استكمال.</td></tr></tbody></table>
+<h3 class="sub">ب. مصادر البيانات</h3>
+<ul class="ticks"><li>جلسة فعلية مع «مساعد الجودة» على «توصيف_مقرر_ناقص_علم_الفضاء» (TP-153) بتاريخ 28 ديسمبر 2026، واللقطات منها.</li><li>تقريرا الوكيل على «توصيف برنامج علم الفضاء» (TP-151) و«توصيف مقرر تجريبي MIS211» (TP-153).</li><li>كل العينات تدريبية ببيانات افتراضية، ولها مفتاح إجابة.</li></ul>
+<h3 class="sub">ج. المراجع</h3>
+<ul class="ticks"><li>قائمة الوثائق الأساسية للبرنامج ومحددات جودتها — عمادة التطوير والجودة.</li><li>دليل نظام ضمان الجودة وإدارتها بجامعة نجران — الإصدار الثاني، سبتمبر 2024م.</li><li>M-108 NCAAA Accreditation Documents — المركز الوطني للتقويم والاعتماد الأكاديمي.</li><li>النماذج TP-151 وTP-153 وTP-155 — هيئة تقويم التعليم والتدريب.</li><li class="ltr" style="text-align:right">Microsoft Learn — Enterprise data protection in Microsoft 365 Copilot and Copilot Chat</li></ul>
+<h3 class="sub">د. معلومات تُستكمل</h3>
+<ul class="ticks"><li>تاريخ نشر الوكيل، ومطابقة قائمة مصادر المعرفة مع إعداداته.</li><li>قياس مؤشري المبادرة بعد التطبيق.</li></ul>
+</section>
+<script src="report.js"></script>
+<script>
+{const R=window.REPORT;document.getElementById("report").innerHTML=R.build("print");
+ const T=window.TOC||{};document.getElementById("toc").innerHTML=[...R.D.chapters.slice(1),["appx","الملاحق والمراجع","Appendix"]].map((c,i)=>`<li><span class="n">${c[0]==="appx"?"—":String(i+2).padStart(2,"0")}</span><span class="t">${c[1]}<small>${c[2]}</small></span><span class="pg">${T[c[0]]||""}</span></li>`).join("");}
+</script></body></html>

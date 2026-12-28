@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI × QUALITY — الجودة الجامعية برؤية ذكية</title>
+<meta name="claude:search" content="تقرير رقمي تفاعلي عن وكيل «مساعد الجودة» في Microsoft Copilot بجامعة نجران. يستكشف القارئ تسعة فصول عبر قائمة دائرية عائمة: تحدٍّ للبحث عن أخطاء في وثيقة، ولقطات حقيقية بنقاط شرح، ومراحل بناء قابلة للتنقل، ومعرض لقطات جلسة فعلية، ومخططات دائرية للنتائج، وبطاقات تنقلب. تصميم أبيض وكحلي مع لمسة ذهبية.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<section class="cover" id="opening">
+  <div>
+    <img class="logo" src="assets/logo.png" alt="جامعة نجران">
+    <div class="kicker">عمادة التطوير والجودة · المبادرة رقم 16</div>
+    <h1><b>AI</b> <span>×</span> QUALITY</h1>
+    <div class="ar">الجودة الجامعية برؤية ذكية</div>
+    <div class="en">A New Perspective on University Quality</div>
+    <div class="meta"><span>الوكيل <b>مساعد الجودة · Microsoft Copilot</b></span><span>التاريخ <b>ديسمبر 2026م</b></span><span>الإشراف <b>د. ميمونة قاسم القثردي</b></span></div>
+    <a class="go btn" href="#vision">ابدأ الاستكشاف <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-shot">
+    <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>copilot.cloud.microsoft</span></div><img src="assets/cp-table.jpg" alt="جدول نتائج مساعد الجودة في Copilot"></figure>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="hero-chip c1"><i style="background:var(--ok)"></i>رصد 6 أخطاء مع مواضعها</div>
+    <div class="hero-chip c2"><i style="background:var(--gold)"></i>لقطة حقيقية · وثيقة تدريبية</div>
+  </div>
+</section>
+
+<main id="report"></main>
+
+<nav class="orbit" aria-label="فصول التقرير">
+  <button class="orbit-btn" type="button" aria-expanded="false" aria-label="قائمة الفصول"><svg viewBox="0 0 72 72" width="100%" height="100%"><circle class="trk" cx="36" cy="36" r="33" fill="none" stroke-width="3"/><circle class="prg" cx="36" cy="36" r="33" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg><span id="pct">01</span></button>
+  <div class="orbit-menu"></div>
+</nav>
+<div class="tools">
+  <a class="pdf" href="report.pdf" download="تقرير مساعد الجودة.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>التقرير الكامل PDF</span></a>
+  <button class="top" type="button" aria-label="العودة إلى البداية">↑</button>
+</div>
+<div class="toast" role="status"></div>
+
+<script src="report.js"></script>
+<script>
+{
+  const R = window.REPORT, D = R.D, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $("#report");
+  main.innerHTML = R.build("web");
+
+  // ظهور تدريجي
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  $$(".ch-head,.hunt-wrap,.goals,.shot-pins,.caps,.scrub,.arch,.car,.planted,.counters,.runs,.watch,.kpis,.levels,.flips,.road,.recs,.film,.deliv", main).forEach((n) => { n.classList.add("reveal"); io.observe(n); });
+
+  // 1) تحدي البحث عن الأخطاء
+  const hunt = $("[data-hunt]"), total = $$(".hrow.has", hunt).length; let found = 0;
+  const msg = $("[data-msg]"), fEl = $("[data-found]");
+  $$(".hrow", hunt).forEach((b) => b.addEventListener("click", () => {
+    if (b.classList.contains("has")) { if (!b.classList.contains("found")) { b.classList.add("found"); found++; fEl.textContent = found; } }
+    else { b.classList.remove("miss"); void b.offsetWidth; b.classList.add("miss"); }
+    if (found === total) msg.textContent = "أحسنت! وجدتها كلها. والآن تخيّل 21 محددًا في وثيقة من 10 صفحات.";
+  }));
+  $("[data-reveal]").addEventListener("click", () => { $$(".hrow.has", hunt).forEach((b) => b.classList.add("found")); found = total; fEl.textContent = total; msg.textContent = "هذا ما يبحث عنه مساعد الجودة في ثوانٍ."; });
+
+  // 2) نقاط الشرح على اللقطة
+  const pins = $$(".pin"), items = $$("[data-pin-item]");
+  const pin = (i) => { pins.forEach((p, k) => p.classList.toggle("on", k === i)); items.forEach((p, k) => p.classList.toggle("on", k === i)); };
+  pins.forEach((p, i) => { p.addEventListener("click", () => pin(i)); p.addEventListener("mouseenter", () => pin(i)); });
+  items.forEach((p, i) => p.addEventListener("click", () => pin(i)));
+  pin(0);
+
+  // 3) مراحل البناء
+  const dots = $$(".scrub-dot"), panes = $$("[data-sp]"), fill = $(".scrub-fill"); let st = 0;
+  const stage = (i) => { st = (i + dots.length) % dots.length; dots.forEach((d, k) => { d.classList.toggle("on", k <= st); d.classList.toggle("cur", k === st); }); panes.forEach((p, k) => (p.hidden = k !== st)); fill.style.width = (92 * st / (dots.length - 1)) + "%"; };
+  dots.forEach((d, i) => d.addEventListener("click", () => stage(i)));
+  $("[data-snext]").addEventListener("click", () => stage(st + 1)); $("[data-sprev]").addEventListener("click", () => stage(st - 1));
+  stage(0);
+
+  // 4) مخطط العمل
+  const arch = $(".arch");
+  const node = (k) => { $$(".node", arch).forEach((n) => n.classList.toggle("on", n.dataset.node === k)); $$("[data-detail]", arch).forEach((d) => d.classList.toggle("on", d.dataset.detail === k)); };
+  $$(".node", arch).forEach((n) => { n.addEventListener("click", () => node(n.dataset.node)); n.addEventListener("mouseenter", () => node(n.dataset.node)); });
+  node("core");
+
+  // 5) معرض اللقطات
+  const track = $(".car-track"), slides = $$(".slide"), cdots = $$("[data-ci]"); let cur = 0;
+  const goSlide = (i) => { cur = Math.max(0, Math.min(slides.length - 1, i)); slides[cur].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); };
+  const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) { cur = +e.target.dataset.i; slides.forEach((s, k) => s.classList.toggle("cur", k === cur)); cdots.forEach((d, k) => d.classList.toggle("on", k === cur)); } }), { root: track, threshold: [0.6] });
+  slides.forEach((s) => sio.observe(s));
+  cdots.forEach((d, i) => d.addEventListener("click", () => goSlide(i)));
+  $("[data-cnext]").addEventListener("click", () => goSlide(cur + 1)); $("[data-cprev]").addEventListener("click", () => goSlide(cur - 1));
+  slides.forEach((s, i) => s.addEventListener("click", () => goSlide(i)));
+  track.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") goSlide(cur + 1); if (e.key === "ArrowRight") goSlide(cur - 1); });
+  track.tabIndex = 0; slides[0].classList.add("cur"); cdots[0].classList.add("on");
+
+  // 6) كشف الأخطاء المقصودة والعدّ
+  $("[data-pshow]").addEventListener("click", (e) => { const l = $("[data-plist]"); $$("li", l).forEach((li, i) => setTimeout(() => li.classList.add("lit"), i * 260)); l.classList.add("shown"); e.currentTarget.remove(); });
+
+  // 7) العدادات
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, txt = el.dataset.count, m = txt.match(/^(\d+)(.*)$/); if (!m) return;
+    const to = +m[1], rest = m[2]; let t0 = null;
+    const step = (ts) => { t0 ??= ts; const p = Math.min(1, (ts - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + rest; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$("[data-count]").forEach((c) => cio.observe(c));
+
+  // 8) العينات الثلاث
+  $$("[data-r]").forEach((b) => b.addEventListener("click", () => { $$("[data-r]").forEach((x) => x.classList.toggle("on", x === b)); $$("[data-rv]").forEach((v) => (v.hidden = v.dataset.rv !== b.dataset.r)); }));
+
+  // 9) مستويات البيانات والبطاقات
+  $$("[data-lv]").forEach((b) => b.addEventListener("click", () => { $$("[data-lv]").forEach((x) => x.classList.toggle("on", x === b)); $$("[data-lvv]").forEach((v) => (v.hidden = v.dataset.lvv !== b.dataset.lv)); }));
+  $$(".flip").forEach((f) => { f.addEventListener("click", () => f.classList.toggle("on")); f.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f.classList.toggle("on"); } }); });
+
+  // القائمة الدائرية والتقدم
+  const orbit = $(".orbit"), obtn = $(".orbit-btn", orbit), menu = $(".orbit-menu", orbit);
+  menu.innerHTML = D.chapters.map((c, i) => `<a href="#${c[0]}">${String(i + 1).padStart(2, "0")}<em>${c[1]}</em></a>`).join("");
+  const links = $$("a", menu);
+  const place = (o) => links.forEach((a, i) => { const ang = (-90 + (i * 90) / (links.length - 1)) * Math.PI / 180, r = innerWidth < 600 ? 215 : 270; a.style.transform = o ? `translate(${Math.cos(ang) * r}px,${Math.sin(ang) * r}px) scale(1)` : "scale(.4)"; a.style.transitionDelay = o ? i * 25 + "ms" : "0ms"; });
+  const toggle = (v) => { const o = v ?? !orbit.classList.contains("open"); orbit.classList.toggle("open", o); obtn.setAttribute("aria-expanded", o); place(o); };
+  obtn.addEventListener("click", () => toggle()); links.forEach((a) => a.addEventListener("click", () => toggle(false)));
+  document.addEventListener("click", (e) => { if (!orbit.contains(e.target)) toggle(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+  const prg = $(".prg", obtn), pct = $("#pct"), topB = $(".tools .top"), secs = D.chapters.map((c) => document.getElementById(c[0]));
+  const onScroll = () => { const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); prg.style.strokeDashoffset = (207.3 * (1 - p)).toFixed(1); let k = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) k = i; }); pct.textContent = String(k + 1).padStart(2, "0"); links.forEach((a, i) => a.classList.toggle("cur", i === k)); topB.classList.toggle("show", h.scrollTop > innerHeight); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  topB.addEventListener("click", () => scrollTo({ top: 0 }));
+
+  // تنزيل PDF
+  const pdfA = $(".tools .pdf"), toast = $(".toast"); let dl = null, blob = null;
+  const say = (t) => { toast.textContent = t; toast.classList.add("open"); setTimeout(() => toast.classList.remove("open"), 4200); };
+  if (window.claude && window.claude.use) window.claude.use("downloads").then((ns) => { dl = ns; if (dl) fetch("report.pdf").then((r) => r.blob()).then((b) => (blob = b)).catch(() => {}); }).catch(() => {});
+  pdfA.addEventListener("click", async (e) => {
+    if (!dl) return; e.preventDefault();
+    try { await dl.save({ filename: "تقرير مساعد الجودة.pdf", data: blob || (await (await fetch("report.pdf")).blob()) }); }
+    catch (err) { if (!err || err.code !== "declined") say("تعذّر التنزيل هنا. افتح التقرير في المتصفح على جهاز الكمبيوتر."); }
+  });
+}
+</script>
+</body>
+</html>
