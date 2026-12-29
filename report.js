@@ -216,7 +216,6 @@
         ${D.runs.map((r, i) => `<div class="run-view" data-rv="${i}"${!P && i ? " hidden" : ""}>${P ? `<h4>${r[0]}</h4>` : ""}${donut(r[2])}<div class="run-score"><small>نسبة الاستيفاء الاسترشادية</small><b>${r[3]}</b><span>ليست درجة اعتماد</span></div></div>`).join("")}
       </div>
       <div class="watch"><h3 class="sub">نقاط القوة</h3>${D.strengths.map((w) => `<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div>
-      <div class="kpis"><div><small>مؤشر 1</small><b>الانخفاض في زمن المراجعة</b>${PH("يُقاس بعد التطبيق")}</div><div><small>مؤشر 2</small><b>عدد المستفيدين</b>${PH("مشاهدات الفيديو والمستخدمون")}</div></div>
     </section>`);
 
     // 07 المسؤولية
