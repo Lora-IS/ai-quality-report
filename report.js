@@ -238,8 +238,10 @@
 
     // 09 الخاتمة
     S.push(`<section id="closing" class="ch closing">${head(8)}
-      <p class="close-msg">من فكرة في خطة المكتب الاستراتيجي إلى وكيل يعمل اليوم بحساب الجامعة: يسرّع المراجعة، ويوحّد معاييرها، ويترك القرار لأهله.</p>
-      <div class="film">${D.film.map((f) => `<figure><img src="${f[0]}" alt="${f[1]}" loading="lazy"><figcaption>${f[1]}</figcaption></figure>`).join("")}</div>
+      <span class="dev-badge">في طور التطوير</span>
+      <p class="close-msg">«مساعد الجودة» نموذج أولي في طور التطوير: يعمل بحساب الجامعة، ويُختبر على عينات تدريبية، ويتطور مع كل تجربة نحو مراجعة أسرع ووثائق أدق.</p>
+      <div class="video" id="film">${P ? `<div class="v-poster"><img src="assets/film-50.jpg" alt=""><span class="v-play">▶</span></div>` : `<video controls preload="metadata" playsinline poster="assets/film-50.jpg"><source src="assets/film.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>`}
+        <div class="v-cap"><b>الفيديو التعريفي لمساعد الجودة</b><span>7:59 دقائق${P ? " · متاح في النسخة الرقمية من التقرير" : ""}</span></div></div>
       <div class="deliv">${D.deliverables.map((d) => `<div><b>${d[0]}</b><small>${d[1]}</small></div>`).join("")}</div>
       <div class="sign"><img src="assets/logo.png" alt="جامعة نجران"><div><b>عمادة التطوير والجودة · جامعة نجران</b><span>المبادرة رقم (16): استخدام الذكاء الاصطناعي في التحقق من جودة الوثائق · إشراف د. ميمونة قاسم القثردي</span></div></div>
     </section>`);

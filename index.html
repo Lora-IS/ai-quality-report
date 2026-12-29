@@ -18,7 +18,7 @@
     <div class="ar">الجودة الجامعية برؤية ذكية</div>
     <div class="en">A New Perspective on University Quality</div>
     <div class="meta"><span>الوكيل <b>مساعد الجودة · Microsoft Copilot</b></span><span>التاريخ <b>ديسمبر 2026م</b></span><span>الإشراف <b>د. ميمونة قاسم القثردي</b></span></div>
-    <a class="go btn" href="#vision">ابدأ الاستكشاف <span aria-hidden="true">↓</span></a>
+    <div class="go-row"><a class="go btn" href="#vision">ابدأ الاستكشاف <span aria-hidden="true">↓</span></a><a class="go btn ghost" href="#film">شاهد الفيديو <span aria-hidden="true">▶</span></a></div>
   </div>
   <div class="hero-shot">
     <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>copilot.cloud.microsoft</span></div><img src="assets/cp-table.jpg" alt="جدول نتائج مساعد الجودة في Copilot"></figure>
@@ -49,7 +49,7 @@
 
   // ظهور تدريجي
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-  $$(".ch-head,.hunt-wrap,.goals,.shot-pins,.caps,.scrub,.arch,.car,.planted,.counters,.runs,.watch,.kpis,.levels,.flips,.road,.recs,.film,.deliv", main).forEach((n) => { n.classList.add("reveal"); io.observe(n); });
+  $$(".ch-head,.hunt-wrap,.goals,.shot-pins,.caps,.scrub,.arch,.car,.planted,.counters,.runs,.watch,.kpis,.levels,.flips,.road,.recs,.video,.deliv", main).forEach((n) => { n.classList.add("reveal"); io.observe(n); });
 
   // 1) تحدي البحث عن الأخطاء
   const hunt = $("[data-hunt]"), total = $$(".hrow.has", hunt).length; let found = 0;

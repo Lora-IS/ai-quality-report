@@ -223,6 +223,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw) 140px}
 @media(max-width:700px){.recs{grid-template-columns:1fr}}
 /* الخاتمة */
 .closing{text-align:center}.closing .ch-head{margin-inline:auto}.closing .ch-tag{justify-content:center}
+.dev-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold-ink);border-radius:999px;padding:4px 16px;font-size:14px;font-weight:600;margin-bottom:22px}.dev-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2.4s infinite}
 .close-msg{font-size:clamp(22px,2.4vw,30px);color:var(--ink);line-height:1.7;max-width:880px;margin:0 auto 48px}
 .film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .film figure{margin:0;border-radius:14px;overflow:hidden;position:relative}
@@ -234,6 +235,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw) 140px}
 @media(max-width:700px){.deliv{grid-template-columns:1fr}}
 .sign{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:56px;text-align:right}.sign img{height:64px}.sign b{display:block;color:var(--ink)}.sign span{font-size:14px;color:var(--muted)}
 
+.go-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.go-row .go{margin-top:0}
+.video{max-width:1000px;margin:0 auto;border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:0 30px 70px rgba(23,54,83,.2);scroll-margin-top:40px}
+.video video,.v-poster img{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.v-poster{position:relative}.v-play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:26px}
+.v-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;color:#fff;text-align:right}.v-cap b{font-weight:500}.v-cap span{color:var(--gold);font-size:14px}
 /* القائمة الدائرية والأدوات */
 .orbit{position:fixed;left:28px;bottom:28px;z-index:50;width:72px;height:72px}
 .orbit::before{content:"";position:absolute;left:36px;bottom:36px;width:680px;height:680px;margin:0 0 -340px -340px;border-radius:50%;background:radial-gradient(closest-side,var(--bg) 62%,transparent);opacity:0;pointer-events:none;transition:opacity .35s}
