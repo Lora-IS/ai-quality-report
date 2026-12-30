@@ -130,7 +130,7 @@
       ["القياس", "قياس زمن المراجعة في وحدة ضمان الجودة قبل الاستخدام وبعده."],
       ["الاستدامة", "تعيين مالك للوكيل يحدّث مصادر المعرفة مع كل نموذج جديد."],
     ],
-    deliverables: [["وكيل «مساعد الجودة»", "في Microsoft Copilot"], ["قائمة التحقق قبل الاعتماد", "المخرج المتوقع للمبادرة"], ["فيديو تعريفي", "7:59 دقائق"]],
+    deliverables: [["وكيل «مساعد الجودة»", "في Microsoft Copilot"], ["قائمة التحقق قبل الاعتماد", "المخرج المتوقع للمبادرة"], ["فيديو تعريفي", "8:14 دقائق"]],
     film: [["assets/film-50.jpg", "مسار العمل"], ["assets/film-285.jpg", "الملاحظات الثلاث"], ["assets/film-345.jpg", "التعارض بين وثيقتين"], ["assets/film-457.jpg", "دورة العمل"]],
   };
 
@@ -240,7 +240,7 @@
       <span class="dev-badge">في طور التطوير</span>
       <p class="close-msg">«مساعد الجودة» نموذج أولي في طور التطوير: يعمل بحساب الجامعة، ويُختبر على عينات تدريبية، ويتطور مع كل تجربة نحو مراجعة أسرع ووثائق أدق.</p>
       <div class="video" id="film">${P ? `<div class="v-poster"><img src="assets/film-50.jpg" alt=""><span class="v-play">▶</span></div>` : `<video controls preload="metadata" playsinline poster="assets/film-50.jpg"><source src="assets/film.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>`}
-        <div class="v-cap"><b>الفيديو التعريفي لمساعد الجودة</b><span>7:59 دقائق${P ? " · متاح في النسخة الرقمية من التقرير" : ""}</span></div></div>
+        <div class="v-cap"><b>الفيديو التعريفي لمساعد الجودة</b><span>8:14 دقائق${P ? " · متاح في النسخة الرقمية من التقرير" : ""}</span></div></div>
       <div class="deliv">${D.deliverables.map((d) => `<div><b>${d[0]}</b><small>${d[1]}</small></div>`).join("")}</div>
       <div class="sign"><img src="assets/logo.png" alt="جامعة نجران"><div><b>عمادة التطوير والجودة · جامعة نجران</b><span>المبادرة رقم (16): استخدام الذكاء الاصطناعي في التحقق من جودة الوثائق · إشراف د. ميمونة قاسم القثردي</span></div></div>
     </section>`);

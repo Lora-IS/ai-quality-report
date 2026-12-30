@@ -35,7 +35,6 @@
   <div class="orbit-menu"></div>
 </nav>
 <div class="tools">
-  <a class="pdf" href="report.pdf" download="تقرير مساعد الجودة.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>التقرير الكامل PDF</span></a>
   <button class="top" type="button" aria-label="العودة إلى البداية">↑</button>
 </div>
 <div class="toast" role="status"></div>
@@ -126,15 +125,6 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   topB.addEventListener("click", () => scrollTo({ top: 0 }));
 
-  // تنزيل PDF
-  const pdfA = $(".tools .pdf"), toast = $(".toast"); let dl = null, blob = null;
-  const say = (t) => { toast.textContent = t; toast.classList.add("open"); setTimeout(() => toast.classList.remove("open"), 4200); };
-  if (window.claude && window.claude.use) window.claude.use("downloads").then((ns) => { dl = ns; if (dl) fetch("report.pdf").then((r) => r.blob()).then((b) => (blob = b)).catch(() => {}); }).catch(() => {});
-  pdfA.addEventListener("click", async (e) => {
-    if (!dl) return; e.preventDefault();
-    try { await dl.save({ filename: "تقرير مساعد الجودة.pdf", data: blob || (await (await fetch("report.pdf")).blob()) }); }
-    catch (err) { if (!err || err.code !== "declined") say("تعذّر التنزيل هنا. افتح التقرير في المتصفح على جهاز الكمبيوتر."); }
-  });
 }
 </script>
 </body>
