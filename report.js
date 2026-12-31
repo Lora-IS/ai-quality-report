@@ -239,7 +239,7 @@
     S.push(`<section id="closing" class="ch closing">${head(8)}
       <span class="dev-badge">في طور التطوير</span>
       <p class="close-msg">«مساعد الجودة» نموذج أولي في طور التطوير: يعمل بحساب الجامعة، ويُختبر على عينات تدريبية، ويتطور مع كل تجربة نحو مراجعة أسرع ووثائق أدق.</p>
-      <div class="video" id="film">${P ? `<div class="v-poster"><img src="assets/film-50.jpg" alt=""><span class="v-play">▶</span></div>` : `<video controls preload="metadata" playsinline poster="assets/film-50.jpg"><source src="assets/film.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>`}
+      <div class="video" id="film">${P ? `<div class="v-poster"><img src="assets/film-50.jpg" alt=""><span class="v-play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>` : `<video controls preload="metadata" playsinline poster="assets/film-50.jpg"><source src="assets/film.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>`}
         <div class="v-cap"><b>الفيديو التعريفي لمساعد الجودة</b><span>8:14 دقائق${P ? " · متاح في النسخة الرقمية من التقرير" : ""}</span></div></div>
       <div class="deliv">${D.deliverables.map((d) => `<div><b>${d[0]}</b><small>${d[1]}</small></div>`).join("")}</div>
       <div class="sign"><img src="assets/logo.png" alt="جامعة نجران"><div><b>عمادة التطوير والجودة · جامعة نجران</b><span>المبادرة رقم (16): استخدام الذكاء الاصطناعي في التحقق من جودة الوثائق · إشراف د. ميمونة قاسم القثردي</span></div></div>
